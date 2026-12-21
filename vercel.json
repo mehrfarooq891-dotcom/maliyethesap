@@ -14,7 +14,7 @@
       "permanent": true
     },
     {
-      "source": "/sitemap.xml",
+      "source": "/blog-demir-beton-fiyatlari-2026", "destination": "/blog-insaat-demiri-fiyatlari-2026", "permanent": true }, { "source": "/blog/demir-beton-fiyatlari-2026", "destination": "/blog-insaat-demiri-fiyatlari-2026", "permanent": true }, { "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
     },
