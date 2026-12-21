@@ -260,7 +260,7 @@ export default function App() {
             </p>
             <ul className="space-y-2.5 text-sm md:text-base font-semibold">
               <li className="flex items-center gap-2.5"><span className="text-[#DEC35E] font-black" aria-hidden="true">→</span> Kaba ve anahtar teslim ayrı ayrı döküm</li>
-              <li className="flex items-center gap-2.5"><span className="text-[#DEC35E] font-black" aria-hidden="true">→</span> 81 il için şehir bazlı birim fiyatlar</li>
+              <li className="flex items-center gap-2.5"><span className="text-[#DEC35E] font-black" aria-hidden="true">→</span> 15 il için şehir katsayısı, diğer iller için ulusal katsayı</li>
               <li className="flex items-center gap-2.5"><span className="text-[#DEC35E] font-black" aria-hidden="true">→</span> Sonuç anında ekranda, üyelik yok</li>
             </ul>
           </div>
@@ -997,7 +997,7 @@ export default function App() {
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-bold text-gray-600">
               <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#C9A227]"></span>Resmî Tebliğ & Piyasa Verisi</span>
               <span>•</span>
-              <span className="text-[#0C3A2D]">Güncellenme: Eylül 2026</span>
+              <span className="text-[#0C3A2D]">Güncellenme: 13 Kasım 2026</span>
             </div>
           </div>
         </div>
