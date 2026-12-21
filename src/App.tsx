@@ -740,12 +740,12 @@ export default function App() {
         </div>
       </section>
 
-      {/* Week 2 P0-4: İnşaat maliyeti nasıl hesaplanır? — gap-fill, 11 Kas 2026 */}
+      {/* Week 2 P0-4: Resmî Birim Maliyet ile Piyasa Fiyatı Arasındaki Fark — gap-fill, 11 Kas 2026 */}
       <section id="nasil-hesaplanir" className="max-w-6xl mx-auto px-6 py-16 w-full">
         <div className="max-w-4xl mx-auto">
           <div className="text-[#A8871B] font-bold text-xs uppercase tracking-widest mb-2">Hesaplama Yöntemi</div>
           <h2 className="text-2xl md:text-4xl font-extrabold font-heading text-[#0C3A2D] mb-6">
-            İnşaat maliyeti nasıl hesaplanır?
+            Resmî Birim Maliyet ile Piyasa Fiyatı Arasındaki Fark
           </h2>
           <div className="space-y-4 text-gray-700 text-sm md:text-base leading-relaxed">
             <p>
@@ -794,16 +794,16 @@ export default function App() {
         </div>
         <div className="divide-y divide-[#E2DDD6] border-y border-[#E2DDD6]">
           {[
-            { name: 'İstanbul', href: '/blog-istanbul-ev-yapim-maliyeti-2026' },
-            { name: 'Ankara', href: '/blog-ankara-2026' },
-            { name: 'İzmir', href: '/blog-izmir-insaat-maliyeti-2026' },
-            { name: 'Bursa', href: '/blog-bursa-insaat-maliyeti-2026' },
-            { name: 'Antalya', href: '/blog-antalya-ev-maliyeti-2026' },
+            { name: 'İstanbul', href: '/blog-istanbul-ev-yapim-maliyeti-2026', range: '22.500 – 40.000 TL/m²' },
+            { name: 'Ankara', href: '/blog-ankara-2026', range: '18.500 – 34.000 TL/m²' },
+            { name: 'İzmir', href: '/blog-izmir-insaat-maliyeti-2026', range: '22.000 – 42.000 TL/m²' },
+            { name: 'Bursa', href: '/blog-bursa-insaat-maliyeti-2026', range: '22.500 – 39.500 TL/m²' },
+            { name: 'Antalya', href: '/blog-antalya-ev-maliyeti-2026', range: '24.000 – 44.000 TL/m²' },
           ].map(cityRow => (
             <a key={cityRow.name} href={cityRow.href} className="flex items-center justify-between gap-4 py-5 group">
               <span className="font-heading font-black text-[25px] md:text-3xl text-[#0C3A2D] group-hover:text-[#A8871B] transition-colors">{cityRow.name}</span>
               <span className="hidden sm:block text-sm text-gray-500">Anahtar teslim aralığı</span>
-              <span className="font-bold text-[#A8871B] text-base md:text-lg">20.000 – 25.000 TL/m² (resmî tebliğ bazlı)</span>
+              <span className="font-bold text-[#A8871B] text-base md:text-lg">{cityRow.range}</span>
               <span className="text-[#C9A227] text-2xl font-black group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
             </a>
           ))}
