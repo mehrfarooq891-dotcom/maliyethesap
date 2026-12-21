@@ -1,7 +1,23 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/blog-konya-ev-yapim-maliyeti-2026",
+      "destination": "/blog-konya-insaat-maliyeti-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/konya-ev-yapim-maliyeti-2026",
+      "destination": "/blog-konya-insaat-maliyeti-2026",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
     {
       "source": "/blog-muteahhit-kendi-insaat",
       "destination": "/blog-muteahhit-mi-kendim-mi",
