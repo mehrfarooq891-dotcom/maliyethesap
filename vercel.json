@@ -72,6 +72,31 @@
       "source": "/blog/ankara-2026",
       "destination": "/blog-ankara-insaat-maliyeti-2026",
       "permanent": true
+    },
+    {
+      "source": "/blog-2026-yili-gelir-vergisi-dilimleri",
+      "destination": "/blog-insaatta-kdv-vergi-rehberi-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog-2026-gelir-vergisi-dilimleri",
+      "destination": "/blog-insaatta-kdv-vergi-rehberi-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog-kira-vergisi-hesaplama-2026",
+      "destination": "/blog-insaatta-kdv-vergi-rehberi-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog-asgari-ucret-2026",
+      "destination": "/blog-usta-yevmiyeleri-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog-kidem-tazminati-hesaplama-2026",
+      "destination": "/iscilik-hesaplama",
+      "permanent": true
     }
   ],
   "rewrites": [
