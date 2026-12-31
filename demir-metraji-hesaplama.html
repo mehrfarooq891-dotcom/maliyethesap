@@ -121,6 +121,13 @@
     </div>
   </section>
   
+  <section class="max-w-4xl mx-auto px-6 pt-8">
+    <div class="bg-white rounded-2xl border border-[#C9A227] p-5 md:p-6">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[#A8871B] mb-2">Hızlı Cevap</p>
+      <p class="text-gray-800 leading-relaxed">100 m² için tahmini beton 37,5 m³, 90 kg/m³ varsayımıyla demir <strong>3,38 ton</strong> (firesiz), %5 fire ile <strong>3,54 ton</strong> olur. Kesin metraj statik projeden çıkar.</p>
+      <a href="#hesaplayici" class="inline-block mt-3 bg-[#0C3A2D] text-white px-5 py-2.5 rounded-full text-sm font-bold">Demir Hesaplayıcısına Git</a>
+    </div>
+  </section>
   <section id="hesaplayici" class="max-w-4xl mx-auto px-6 py-10">
     <div class="bg-white rounded-2xl shadow-lg border border-[#E2DDD6] p-6 md:p-8">
       <h2 class="text-2xl font-extrabold font-heading text-[#0C3A2D] mb-6">Hesaplayıcı</h2>
@@ -150,17 +157,49 @@
       <p class="text-sm text-gray-500 mt-1">Son güncelleme: 27 Ekim 2026</p>
     </div>
   </section>
+
+  <section id="bar-mode" class="max-w-4xl mx-auto px-6 pb-10">
+    <div class="bg-white rounded-2xl shadow-lg border border-[#E2DDD6] p-6 md:p-8">
+      <h2 class="text-2xl font-extrabold font-heading text-[#0C3A2D] mb-2">Çap – Boy – Adet ile Demir Hesaplama</h2>
+      <p class="text-sm text-gray-600 mb-5">Birim ağırlık (kg/m) = çap² / 162 yaklaşık formülüyle hesaplanır (Ø12 için 0,889 kg/m). Kesin metraj statik projeden çıkar.</p>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><label class="block font-bold mb-1" for="barCap">Demir çapı (mm)</label>
+        <select id="barCap" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white">
+          <option value="8">Ø8</option><option value="10">Ø10</option><option value="12" selected>Ø12</option>
+          <option value="14">Ø14</option><option value="16">Ø16</option><option value="18">Ø18</option><option value="20">Ø20</option>
+        </select></div>
+        <div><label class="block font-bold mb-1" for="barBoy">Boy (m)</label>
+        <input type="number" id="barBoy" min="0" max="30" step="0.1" value="12" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white"></div>
+        <div><label class="block font-bold mb-1" for="barAdet">Adet</label>
+        <input type="number" id="barAdet" min="0" max="100000" step="1" value="10" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white"></div>
+        <div><label class="block font-bold mb-1" for="barFire">Fire payı (%)</label>
+        <input type="number" id="barFire" min="0" max="30" step="1" value="0" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white"></div>
+        <div><label class="block font-bold mb-1" for="barFiyat">Demir birim fiyatı (TL/ton)</label>
+        <input type="number" id="barFiyat" min="0" max="200000" step="500" value="32500" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white">
+        <p class="text-sm text-gray-600 mt-1">Varsayılan 32.500 TL/ton, 27 Ekim 2026 SerMimar panosu anlık görünümü; güncel fiyatı kontrol edin.</p></div>
+      </div>
+      <div id="barResults" class="mt-8 bg-[#F6F5EE] rounded-xl border border-[#E2DDD6] p-5"></div>
+    </div>
+  </section>
   <script>
   function fmt(n){ return new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 0}).format(Math.round(n)) + ' TL'; }
   function val(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
   function out(rows, extra){ document.getElementById('results').innerHTML = '<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3>' + rows.map(function(r){ return '<div class="flex justify-between gap-4 py-2 border-b border-[#E2DDD6] last:border-0"><span class="text-gray-700">'+r[0]+'</span><strong class="text-[#0C3A2D] text-right">'+r[1]+'</strong></div>'; }).join('') + (extra || ''); }
   function shareLink(){ var q = new URLSearchParams(); q.set("beton", document.getElementById("beton").value); q.set("alan", document.getElementById("alan").value); q.set("fiyat", document.getElementById("fiyat").value); q.set("fire", document.getElementById("fire").value); var u = window.location.origin + window.location.pathname + '?' + q.toString(); navigator.clipboard.writeText(u).then(function(){ alert('Bağlantı kopyalandı: ' + u); }); }
   function shareWhatsApp(){ var t = document.getElementById('results').innerText.replace(/\s+/g, ' ').slice(0, 800); window.open('https://wa.me/?text=' + encodeURIComponent('MaliyetHesap sonucu: ' + t + ' ' + window.location.href), '_blank'); }
-  function calculate(){ 
-  var m3 = parseFloat(beton.value) > 0 ? parseFloat(beton.value) : parseFloat(alan.value) * 0.375;
-  var ton = m3 * 0.09, tonFire = ton * (1 + fire.value / 100);
+  function calculate(){
+  var betonEl=document.getElementById('beton'), alanEl=document.getElementById('alan'), fiyatEl=document.getElementById('fiyat'), fireEl=document.getElementById('fire');
+  var errors=[], betonV=parseFloat(betonEl.value), alanV=parseFloat(alanEl.value), fiyatV=parseFloat(fiyatEl.value), fireV=parseFloat(fireEl.value);
+  var useBeton = betonEl.value.trim()!=='' && !isNaN(betonV) && betonV>0;
+  if (betonEl.value.trim()!=='' && (isNaN(betonV) || betonV<0 || betonV>5000)) errors.push('Beton hacmi 0 ile 5000 m³ arasında olmalıdır (bilinmiyorsa 0 bırakın).');
+  if (!useBeton && (alanEl.value.trim()==='' || isNaN(alanV) || alanV<=0 || alanV>2000)) errors.push('İnşaat alanı 0\'dan büyük ve en fazla 2000 m² olmalıdır.');
+  if (fiyatEl.value.trim()==='' || isNaN(fiyatV) || fiyatV<0 || fiyatV>200000) errors.push('Demir birim fiyatı 0 veya daha büyük olmalıdır.');
+  if (fireEl.value.trim()==='' || isNaN(fireV) || fireV<0 || fireV>30) errors.push('Fire payı %0 ile %30 arasında olmalıdır.');
+  if (errors.length){ document.getElementById('results').innerHTML='<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3><p class="text-red-700 font-semibold">'+errors.join('<br>')+'</p>'; return; }
+  var m3 = useBeton ? betonV : alanV * 0.375;
+  var ton = m3 * 0.09, tonFire = ton * (1 + fireV / 100);
   out([['Kullanılan beton hacmi', m3.toFixed(1) + ' m³'], ['Tahmini demir tonajı (90 kg/m³ varsayımıyla)', ton.toFixed(2) + ' ton'],
-  ['Fire dahil tonaj (%' + fire.value + ')', tonFire.toFixed(2) + ' ton'], ['Tahmini demir maliyeti', fmt(tonFire * fiyat.value)]],
+  ['Fire dahil tonaj (%' + fireV + ')', tonFire.toFixed(2) + ' ton'], ['Tahmini demir maliyeti', fmt(tonFire * fiyatV)]],
   '<p class="text-sm text-gray-600 mt-3">Referans: yayınlanan metraj rehberlerinde 100 m² için 3,0–3,5 ton demir ve 35–40 m³ beton aralığı verilir. Tonaj, donatı yoğunluğuna göre değişir; kesin metraj statik projeden çıkar. 90 kg/m³, bu hesap için kullanılan açık bir varsayımdır.</p>');
   }
   var a=document.getElementById("beton"), b=document.getElementById("betonRange");
@@ -175,6 +214,29 @@ b.addEventListener("input", function(){ a.value=this.value; calculate(); });
 var a=document.getElementById("fire"), b=document.getElementById("fireRange");
 a.addEventListener("input", function(){ b.value=this.value; calculate(); });
 b.addEventListener("input", function(){ a.value=this.value; calculate(); });
+  (function(){ var q=new URLSearchParams(window.location.search); ['beton','alan','fiyat','fire'].forEach(function(k){ if(q.has(k)) document.getElementById(k).value=q.get(k); }); })();
+
+  function barCalc(){
+    var capEl=document.getElementById('barCap'); if(!capEl) return;
+    var boyEl=document.getElementById('barBoy'), adetEl=document.getElementById('barAdet'),
+        fireEl=document.getElementById('barFire'), fiyatEl=document.getElementById('barFiyat');
+    var cap=parseFloat(capEl.value), boy=parseFloat(boyEl.value), adet=parseFloat(adetEl.value),
+        fire=parseFloat(fireEl.value), fiyat=parseFloat(fiyatEl.value), errors=[];
+    if([8,10,12,14,16,18,20].indexOf(cap)===-1) errors.push('Geçerli bir demir çapı seçin.');
+    if(boyEl.value.trim()===''||isNaN(boy)||boy<=0||boy>30) errors.push('Boy 0\'dan büyük ve en fazla 30 m olmalıdır.');
+    if(adetEl.value.trim()===''||isNaN(adet)||adet<=0||adet>100000||Math.floor(adet)!==adet) errors.push('Adet 0\'dan büyük tam sayı olmalıdır.');
+    if(fireEl.value.trim()===''||isNaN(fire)||fire<0||fire>30) errors.push('Fire payı %0 ile %30 arasında olmalıdır.');
+    if(fiyatEl.value.trim()===''||isNaN(fiyat)||fiyat<0||fiyat>200000) errors.push('Demir birim fiyatı 0 veya daha büyük olmalıdır.');
+    if(errors.length){ document.getElementById('barResults').innerHTML='<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3><p class="text-red-700 font-semibold">'+errors.join('<br>')+'</p>'; return; }
+    var unit=cap*cap/162, kg=unit*boy*adet, kgFire=kg*(1+fire/100);
+    document.getElementById('barResults').innerHTML='<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3>'
+      +'<div class="flex justify-between gap-4 py-2 border-b border-[#E2DDD6]"><span class="text-gray-700">Birim ağırlık (Ø'+cap+')</span><strong class="text-[#0C3A2D]">'+unit.toFixed(3)+' kg/m</strong></div>'
+      +'<div class="flex justify-between gap-4 py-2 border-b border-[#E2DDD6]"><span class="text-gray-700">Toplam ağırlık (firesiz)</span><strong class="text-[#0C3A2D]">'+kg.toFixed(2)+' kg</strong></div>'
+      +'<div class="flex justify-between gap-4 py-2 border-b border-[#E2DDD6]"><span class="text-gray-700">Fire dahil ağırlık (%'+fire+')</span><strong class="text-[#0C3A2D]">'+kgFire.toFixed(2)+' kg ('+(kgFire/1000).toFixed(4)+' ton)</strong></div>'
+      +'<div class="flex justify-between gap-4 py-2"><span class="text-gray-700">Tahmini demir maliyeti</span><strong class="text-[#0C3A2D]">'+fmt(kgFire/1000*fiyat)+'</strong></div>';
+  }
+  ['barCap','barBoy','barAdet','barFire','barFiyat'].forEach(function(id){ var e=document.getElementById(id); if(e){ e.addEventListener('input',barCalc); e.addEventListener('change',barCalc); } });
+  barCalc();
   calculate();
   </script>
   <section class="max-w-4xl mx-auto px-6 py-6">

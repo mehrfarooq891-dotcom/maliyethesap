@@ -65,7 +65,7 @@
           "name": "Kutu sayısı neden verilmiyor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kutu içindeki adet markaya göre değişir; bu yüzden adet verilir, kutu sayısını mağazadan teyit edin."
+            "text": "Kutu sayısı 4 adet/kutu varsayımıyla verilir; kutu içindeki adet markaya göre değiştiği için mağazadan teyit edin."
           }
         },
         {
@@ -121,6 +121,13 @@
     </div>
   </section>
   
+  <section class="max-w-4xl mx-auto px-6 pt-8">
+    <div class="bg-white rounded-2xl border border-[#C9A227] p-5 md:p-6">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[#A8871B] mb-2">Hızlı Cevap</p>
+      <p class="text-gray-800 leading-relaxed">20 m² alan, 60×60 cm karo ve %10 fire ile <strong>62 adet</strong> seramik gerekir (firesiz 56 adet; 4 adet/kutu varsayımıyla 16 kutu). Kendi alanınız için aşağıdaki hesaplayıcıyı kullanın.</p>
+      <a href="#hesaplayici" class="inline-block mt-3 bg-[#0C3A2D] text-white px-5 py-2.5 rounded-full text-sm font-bold">Seramik Hesaplayıcısına Git</a>
+    </div>
+  </section>
   <section id="hesaplayici" class="max-w-4xl mx-auto px-6 py-10">
     <div class="bg-white rounded-2xl shadow-lg border border-[#E2DDD6] p-6 md:p-8">
       <h2 class="text-2xl font-extrabold font-heading text-[#0C3A2D] mb-6">Hesaplayıcı</h2>
@@ -153,12 +160,21 @@
   function out(rows, extra){ document.getElementById('results').innerHTML = '<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3>' + rows.map(function(r){ return '<div class="flex justify-between gap-4 py-2 border-b border-[#E2DDD6] last:border-0"><span class="text-gray-700">'+r[0]+'</span><strong class="text-[#0C3A2D] text-right">'+r[1]+'</strong></div>'; }).join('') + (extra || ''); }
   function shareLink(){ var q = new URLSearchParams(); q.set("alan", document.getElementById("alan").value); q.set("boyut", document.getElementById("boyut").value); q.set("fire", document.getElementById("fire").value); q.set("fiyat", document.getElementById("fiyat").value); var u = window.location.origin + window.location.pathname + '?' + q.toString(); navigator.clipboard.writeText(u).then(function(){ alert('Bağlantı kopyalandı: ' + u); }); }
   function shareWhatsApp(){ var t = document.getElementById('results').innerText.replace(/\s+/g, ' ').slice(0, 800); window.open('https://wa.me/?text=' + encodeURIComponent('MaliyetHesap sonucu: ' + t + ' ' + window.location.href), '_blank'); }
-  function calculate(){ 
-  var birimAlan = boyut.value === '30' ? 0.09 : (boyut.value === '45' ? 0.2025 : (boyut.value === '60' ? 0.36 : 0.72));
-  var adet = alan.value / birimAlan, adetFire = adet * (1 + fire.value / 100);
-  var rows = [['Gerekli seramik (firesiz)', adet.toFixed(0) + ' adet'], ['Fire dahil seramik', adetFire.toFixed(0) + ' adet'], ['Kaplanacak alan (fire dahil)', (alan.value * (1 + fire.value / 100)).toFixed(1) + ' m²']];
-  if (fiyat.value > 0) rows.push(['Tahmini seramik maliyeti (işçilik hariç)', fmt(adetFire * fiyat.value)]);
-  out(rows, '<p class="text-sm text-gray-600 mt-3">İşçilik, yapıştırıcı ve derz bu hesaba dahil değildir. Kutu adedi markaya göre değiştiği için adet olarak verilir.</p>');
+  function calculate(){
+  var alanEl=document.getElementById('alan'), fireEl=document.getElementById('fire'), fiyatEl=document.getElementById('fiyat'), boyutEl=document.getElementById('boyut');
+  var errors=[];
+  var alanV=parseFloat(alanEl.value), fireV=parseFloat(fireEl.value), fiyatV=parseFloat(fiyatEl.value);
+  if (alanEl.value.trim()==='' || isNaN(alanV) || alanV<=0 || alanV>1000) errors.push('Kaplanacak alan 0\'dan büyük ve en fazla 1000 m² olmalıdır.');
+  if (fireEl.value.trim()==='' || isNaN(fireV) || fireV<0 || fireV>30) errors.push('Fire payı %0 ile %30 arasında olmalıdır.');
+  if (fiyatEl.value.trim()==='' || isNaN(fiyatV) || fiyatV<0 || fiyatV>5000) errors.push('Seramik birim fiyatı 0 veya daha büyük olmalıdır (bilinmiyorsa 0 girin).');
+  if (['30','45','60','120'].indexOf(boyutEl.value)===-1) errors.push('Geçerli bir karo boyutu seçin.');
+  if (errors.length){ document.getElementById('results').innerHTML='<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3><p class="text-red-700 font-semibold">'+errors.join('<br>')+'</p>'; return; }
+  var birimAlan = boyutEl.value === '30' ? 0.09 : (boyutEl.value === '45' ? 0.2025 : (boyutEl.value === '60' ? 0.36 : 0.72));
+  var adet = Math.ceil(alanV / birimAlan), adetFire = Math.ceil(alanV * (1 + fireV / 100) / birimAlan);
+  var kutu = Math.ceil(adetFire / 4);
+  var rows = [['Gerekli seramik (firesiz)', adet + ' adet'], ['Fire dahil seramik', adetFire + ' adet'], ['Kutu (4 adet/kutu varsayımıyla)', kutu + ' kutu'], ['Kaplanacak alan (fire dahil)', (alanV * (1 + fireV / 100)).toFixed(1) + ' m²']];
+  if (fiyatV > 0) rows.push(['Tahmini seramik maliyeti (işçilik hariç)', fmt(adetFire * fiyatV)]);
+  out(rows, '<p class="text-sm text-gray-600 mt-3">İşçilik, yapıştırıcı ve derz bu hesaba dahil değildir. Kutu sayısı 4 adet/kutu varsayımıyladır; markaya göre değişebilir, mağazadan teyit edin.</p>');
   }
   var a=document.getElementById("alan"), b=document.getElementById("alanRange");
 a.addEventListener("input", function(){ b.value=this.value; calculate(); });
@@ -170,6 +186,7 @@ b.addEventListener("input", function(){ a.value=this.value; calculate(); });
 var a=document.getElementById("fiyat"), b=document.getElementById("fiyatRange");
 a.addEventListener("input", function(){ b.value=this.value; calculate(); });
 b.addEventListener("input", function(){ a.value=this.value; calculate(); });
+  (function(){ var q=new URLSearchParams(window.location.search); ['alan','boyut','fire','fiyat'].forEach(function(k){ if(q.has(k)) document.getElementById(k).value=q.get(k); }); })();
   calculate();
   </script>
   <section class="max-w-4xl mx-auto px-6 py-6">
@@ -217,7 +234,7 @@ b.addEventListener("input", function(){ a.value=this.value; calculate(); });
   </section>
   <section class="max-w-4xl mx-auto px-6 py-6">
     <h2 class="text-2xl font-extrabold font-heading text-[#0C3A2D] mb-5">Sıkça Sorulan Sorular</h2>
-    <div class="space-y-4"><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ Fire payı neden eklenir?</h3><p class="text-gray-700 leading-relaxed">Kesim, kırılma ve desen uyumu için ekstra karo gerekir. Varsayılan %10&#x27;dur, karmaşık alanlarda artırılabilir.</p></div><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ Kutu sayısı neden verilmiyor?</h3><p class="text-gray-700 leading-relaxed">Kutu içindeki adet markaya göre değişir; bu yüzden adet verilir, kutu sayısını mağazadan teyit edin.</p></div><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ İşçilik dahil mi?</h3><p class="text-gray-700 leading-relaxed">Hayır. Yalnızca malzeme adedi ve (fiyat girilirse) malzeme tutarı hesaplanır; işçilik için İşçilik Hesaplama sayfasını kullanın.</p></div><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ Seramik fiyatı neden varsayılan değil?</h3><p class="text-gray-700 leading-relaxed">Marka ve model farkı çok büyük olduğu için doğrulanmamış bir fiyat varsaymak yanıltıcı olur; güncel fiyatı girmeniz istenir.</p></div><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ Duvar ve zemin birlikte mi hesaplanır?</h3><p class="text-gray-700 leading-relaxed">Hayır, duvar ve zemin alanlarını ayrı ayrı hesaplayıp toplamanız daha doğrudur.</p></div></div>
+    <div class="space-y-4"><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ Fire payı neden eklenir?</h3><p class="text-gray-700 leading-relaxed">Kesim, kırılma ve desen uyumu için ekstra karo gerekir. Varsayılan %10&#x27;dur, karmaşık alanlarda artırılabilir.</p></div><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ Kutu sayısı neden verilmiyor?</h3><p class="text-gray-700 leading-relaxed">Kutu sayısı 4 adet/kutu varsayımıyla verilir; kutu içindeki adet markaya göre değiştiği için mağazadan teyit edin.</p></div><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ İşçilik dahil mi?</h3><p class="text-gray-700 leading-relaxed">Hayır. Yalnızca malzeme adedi ve (fiyat girilirse) malzeme tutarı hesaplanır; işçilik için İşçilik Hesaplama sayfasını kullanın.</p></div><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ Seramik fiyatı neden varsayılan değil?</h3><p class="text-gray-700 leading-relaxed">Marka ve model farkı çok büyük olduğu için doğrulanmamış bir fiyat varsaymak yanıltıcı olur; güncel fiyatı girmeniz istenir.</p></div><div class="bg-white rounded-xl border border-[#E2DDD6] p-5"><h3 class="font-bold text-[#0C3A2D] mb-2">❓ Duvar ve zemin birlikte mi hesaplanır?</h3><p class="text-gray-700 leading-relaxed">Hayır, duvar ve zemin alanlarını ayrı ayrı hesaplayıp toplamanız daha doğrudur.</p></div></div>
   </section>
   <section class="max-w-6xl mx-auto px-6 py-6">
     <h2 class="text-2xl font-extrabold font-heading text-[#0C3A2D] mb-5">Diğer Hesaplayıcılar</h2>

@@ -121,6 +121,13 @@
     </div>
   </section>
   
+  <section class="max-w-4xl mx-auto px-6 pt-8">
+    <div class="bg-white rounded-2xl border border-[#C9A227] p-5 md:p-6">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[#A8871B] mb-2">Hızlı Cevap</p>
+      <p class="text-gray-800 leading-relaxed">100 m² için tahmini beton <strong>37,5 m³</strong> (aralık 35–40 m³) olur; 3.100 TL/m³ ile orta tutar <strong>116.250 TL</strong>. Kesin hacim statik projeden çıkar.</p>
+      <a href="#hesaplayici" class="inline-block mt-3 bg-[#0C3A2D] text-white px-5 py-2.5 rounded-full text-sm font-bold">Beton Hesaplayıcısına Git</a>
+    </div>
+  </section>
   <section id="hesaplayici" class="max-w-4xl mx-auto px-6 py-10">
     <div class="bg-white rounded-2xl shadow-lg border border-[#E2DDD6] p-6 md:p-8">
       <h2 class="text-2xl font-extrabold font-heading text-[#0C3A2D] mb-6">Hesaplayıcı</h2>
@@ -142,17 +149,43 @@
       <p class="text-sm text-gray-500 mt-1">Son güncelleme: 27 Ekim 2026</p>
     </div>
   </section>
+
+  <section id="dimension-mode" class="max-w-4xl mx-auto px-6 pb-10">
+    <div class="bg-white rounded-2xl shadow-lg border border-[#E2DDD6] p-6 md:p-8">
+      <h2 class="text-2xl font-extrabold font-heading text-[#0C3A2D] mb-2">Ölçü ile Beton Hacmi Hesaplama</h2>
+      <p class="text-sm text-gray-600 mb-5">Hacim = uzunluk × genişlik × kalınlık. Kesin hacim statik proje ve kalıp planından çıkar.</p>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><label class="block font-bold mb-1" for="dimUzunluk">Uzunluk (m)</label>
+        <input type="number" id="dimUzunluk" min="0" max="500" step="0.1" value="5" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white"></div>
+        <div><label class="block font-bold mb-1" for="dimGenislik">Genişlik (m)</label>
+        <input type="number" id="dimGenislik" min="0" max="500" step="0.1" value="2" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white"></div>
+        <div><label class="block font-bold mb-1" for="dimKalinlik">Kalınlık (m)</label>
+        <input type="number" id="dimKalinlik" min="0" max="10" step="0.01" value="0.3" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white"></div>
+        <div><label class="block font-bold mb-1" for="dimFire">Fire payı (%)</label>
+        <input type="number" id="dimFire" min="0" max="30" step="1" value="10" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white"></div>
+        <div><label class="block font-bold mb-1" for="dimFiyat">Beton birim fiyatı (TL/m³)</label>
+        <input type="number" id="dimFiyat" min="0" max="20000" step="100" value="3100" class="w-full p-3 rounded-lg border border-[#E2DDD6] bg-white">
+        <p class="text-sm text-gray-600 mt-1">Varsayılan 3.100 TL/m³ (C25), 27 Ekim 2026 SerMimar panosu anlık görünümü; güncel fiyatı kontrol edin.</p></div>
+      </div>
+      <div id="dimResults" class="mt-8 bg-[#F6F5EE] rounded-xl border border-[#E2DDD6] p-5"></div>
+    </div>
+  </section>
   <script>
   function fmt(n){ return new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 0}).format(Math.round(n)) + ' TL'; }
   function val(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
   function out(rows, extra){ document.getElementById('results').innerHTML = '<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3>' + rows.map(function(r){ return '<div class="flex justify-between gap-4 py-2 border-b border-[#E2DDD6] last:border-0"><span class="text-gray-700">'+r[0]+'</span><strong class="text-[#0C3A2D] text-right">'+r[1]+'</strong></div>'; }).join('') + (extra || ''); }
   function shareLink(){ var q = new URLSearchParams(); q.set("alan", document.getElementById("alan").value); q.set("fiyat", document.getElementById("fiyat").value); var u = window.location.origin + window.location.pathname + '?' + q.toString(); navigator.clipboard.writeText(u).then(function(){ alert('Bağlantı kopyalandı: ' + u); }); }
   function shareWhatsApp(){ var t = document.getElementById('results').innerText.replace(/\s+/g, ' ').slice(0, 800); window.open('https://wa.me/?text=' + encodeURIComponent('MaliyetHesap sonucu: ' + t + ' ' + window.location.href), '_blank'); }
-  function calculate(){ 
-  var m3 = alan.value * 0.375;
+  function calculate(){
+  var alanEl=document.getElementById('alan'), fiyatEl=document.getElementById('fiyat');
+  var errors=[], alanV=parseFloat(alanEl.value), fiyatV=parseFloat(fiyatEl.value);
+  if (alanEl.value.trim()==='' || isNaN(alanV) || alanV<=0 || alanV>2000) errors.push('İnşaat alanı 0\'dan büyük ve en fazla 2000 m² olmalıdır.');
+  if (fiyatEl.value.trim()==='' || isNaN(fiyatV) || fiyatV<0 || fiyatV>20000) errors.push('Beton birim fiyatı 0 veya daha büyük olmalıdır.');
+  if (errors.length){ document.getElementById('results').innerHTML='<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3><p class="text-red-700 font-semibold">'+errors.join('<br>')+'</p>'; return; }
+  var m3 = alanV * 0.375;
   out([['Tahmini beton hacmi (100 m² başına 37,5 m³ varsayımıyla)', m3.toFixed(1) + ' m³'],
-  ['Hacim aralığı (35–40 m³ / 100 m²)', (alan.value * 0.35).toFixed(1) + ' – ' + (alan.value * 0.40).toFixed(1) + ' m³'],
-  ['Tahmini beton maliyeti', fmt(m3 * fiyat.value)]],
+  ['Hacim aralığı (35–40 m³ / 100 m²)', (alanV * 0.35).toFixed(1) + ' – ' + (alanV * 0.40).toFixed(1) + ' m³'],
+  ['Tahmini beton maliyeti', fmt(m3 * fiyatV)]],
   '<p class="text-sm text-gray-600 mt-3">Beton sınıfı, pompa ve nakliye bedelleri bu hesaba dahil değildir; teklif alırken bunları sorun. Kesin hacim, statik projeden ve kalıp planından çıkar.</p>');
   }
   var a=document.getElementById("alan"), b=document.getElementById("alanRange");
@@ -161,6 +194,28 @@ b.addEventListener("input", function(){ a.value=this.value; calculate(); });
 var a=document.getElementById("fiyat"), b=document.getElementById("fiyatRange");
 a.addEventListener("input", function(){ b.value=this.value; calculate(); });
 b.addEventListener("input", function(){ a.value=this.value; calculate(); });
+  (function(){ var q=new URLSearchParams(window.location.search); ['alan','fiyat'].forEach(function(k){ if(q.has(k)) document.getElementById(k).value=q.get(k); }); })();
+
+  function dimCalc(){
+    var uEl=document.getElementById('dimUzunluk'); if(!uEl) return;
+    var gEl=document.getElementById('dimGenislik'), kEl=document.getElementById('dimKalinlik'),
+        fireEl=document.getElementById('dimFire'), fiyatEl=document.getElementById('dimFiyat');
+    var u=parseFloat(uEl.value), g=parseFloat(gEl.value), k=parseFloat(kEl.value),
+        fire=parseFloat(fireEl.value), fiyat=parseFloat(fiyatEl.value), errors=[];
+    if(uEl.value.trim()===''||isNaN(u)||u<=0||u>500) errors.push('Uzunluk 0\'dan büyük olmalıdır.');
+    if(gEl.value.trim()===''||isNaN(g)||g<=0||g>500) errors.push('Genişlik 0\'dan büyük olmalıdır.');
+    if(kEl.value.trim()===''||isNaN(k)||k<=0||k>10) errors.push('Kalınlık 0\'dan büyük olmalıdır.');
+    if(fireEl.value.trim()===''||isNaN(fire)||fire<0||fire>30) errors.push('Fire payı %0 ile %30 arasında olmalıdır.');
+    if(fiyatEl.value.trim()===''||isNaN(fiyat)||fiyat<0||fiyat>20000) errors.push('Beton birim fiyatı 0 veya daha büyük olmalıdır.');
+    if(errors.length){ document.getElementById('dimResults').innerHTML='<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3><p class="text-red-700 font-semibold">'+errors.join('<br>')+'</p>'; return; }
+    var m3=u*g*k, m3Fire=m3*(1+fire/100);
+    document.getElementById('dimResults').innerHTML='<h3 class="text-xl font-extrabold text-[#0C3A2D] mb-3">Sonuç</h3>'
+      +'<div class="flex justify-between gap-4 py-2 border-b border-[#E2DDD6]"><span class="text-gray-700">Beton hacmi (firesiz)</span><strong class="text-[#0C3A2D]">'+m3.toFixed(2)+' m³</strong></div>'
+      +'<div class="flex justify-between gap-4 py-2 border-b border-[#E2DDD6]"><span class="text-gray-700">Fire dahil hacim (%'+fire+')</span><strong class="text-[#0C3A2D]">'+m3Fire.toFixed(2)+' m³</strong></div>'
+      +'<div class="flex justify-between gap-4 py-2"><span class="text-gray-700">Tahmini beton maliyeti</span><strong class="text-[#0C3A2D]">'+fmt(m3Fire*fiyat)+'</strong></div>';
+  }
+  ['dimUzunluk','dimGenislik','dimKalinlik','dimFire','dimFiyat'].forEach(function(id){ var e=document.getElementById(id); if(e){ e.addEventListener('input',dimCalc); e.addEventListener('change',dimCalc); } });
+  dimCalc();
   calculate();
   </script>
   <section class="max-w-4xl mx-auto px-6 py-6">
