@@ -344,7 +344,7 @@ export default function App() {
                     type="number"
                     min="20"
                     max="10000"
-                    value={area}
+                    aria-label="Toplam İnşaat Alanı (Brüt m²)" value={area}
                     onChange={(e) => setArea(Math.max(1, Number(e.target.value)))}
                     className="w-full px-3 py-3 text-right font-bold text-base bg-white text-[#1E2B23] border border-[#E2DDD6] rounded-xl focus:outline-none focus:border-[#C9A227]"
                   />
@@ -356,7 +356,7 @@ export default function App() {
                   Şehir (Bölgesel Maliyet)
                 </label>
                 <select
-                  value={city}
+                  aria-label="Şehir (Bölgesel Maliyet)" value={city}
                   onChange={(e) => setCity(e.target.value)}
                   className="w-full p-3 bg-white text-[#1E2B23] border border-[#E2DDD6] rounded-xl font-semibold text-sm focus:outline-none focus:border-[#C9A227]"
                 >
@@ -370,7 +370,7 @@ export default function App() {
                   Yapı Tipi
                 </label>
                 <select
-                  value={buildingType}
+                  aria-label="Yapı Tipi" value={buildingType}
                   onChange={(e) => setBuildingType(e.target.value)}
                   className="w-full p-3 bg-white text-[#1E2B23] border border-[#E2DDD6] rounded-xl font-semibold text-sm focus:outline-none focus:border-[#C9A227]"
                 >
@@ -384,7 +384,7 @@ export default function App() {
                   Malzeme ve İşçilik Kalitesi
                 </label>
                 <select
-                  value={quality}
+                  aria-label="Malzeme ve İşçilik Kalitesi" value={quality}
                   onChange={(e) => setQuality(e.target.value)}
                   className="w-full p-3 bg-white text-[#1E2B23] border border-[#E2DDD6] rounded-xl font-semibold text-sm focus:outline-none focus:border-[#C9A227]"
                 >
@@ -402,7 +402,7 @@ export default function App() {
                 min="30"
                 max="1500"
                 step="10"
-                value={area}
+                aria-label="Toplam İnşaat Alanı (Brüt m²)" value={area}
                 onChange={(e) => setArea(Number(e.target.value))}
                 className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer accent-[#C9A227]"
               />
