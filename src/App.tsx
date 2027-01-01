@@ -500,7 +500,7 @@ export default function App() {
                 <a
                   href="#detaylar"
                   onClick={() => setIsCalculated(true)}
-                  className="w-full bg-[#C9A227] text-[#072A20] font-bold py-3 px-4 rounded-xl text-center block text-sm hover:bg-[#A8871B] transition-all shadow-md shrink-0 whitespace-nowrap"
+                  className="w-full bg-[#C9A227] text-[#072A20] font-bold py-3 px-4 rounded-xl text-center block text-sm hover:bg-[#A8871B] transition-all shadow-md"
                 >
                   Detaylı Kalem Dağılımını İncele →
                 </a>
