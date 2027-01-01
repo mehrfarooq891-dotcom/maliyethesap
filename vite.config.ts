@@ -35,14 +35,14 @@ const cleanUrlsPlugin = () => ({
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), cleanUrlsPlugin()],
+  plugins: [react(), tailwindcss(), cleanUrlsPlugin(), { name: 'async-css', transformIndexHtml(html: string) { return html.replace(/<link rel="stylesheet" crossorigin href="([^"]+\.css)">/g, '<link rel="preload" as="style" crossorigin href="$1" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" crossorigin href="$1"></noscript>'); } }],
   server: {
     port: 3000,
     host: '0.0.0.0',
   },
   build: {
     rollupOptions: {
-      input: rollupInputs,
+      input: rollupInputs, output: { manualChunks: { vendor: ['react', 'react-dom'] } },
     },
   },
 });
