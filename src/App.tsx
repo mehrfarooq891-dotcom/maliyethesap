@@ -211,10 +211,10 @@ export default function App() {
       {/* Navigation */}
       <header className="bg-white text-[#1E2B23] py-4 px-6 md:px-12 sticky top-0 z-50 shadow-md border-b border-[#E2DDD6]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2">
+          <a href="/" className="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <img src="/maliyethesap-logo-yatay.png" alt="MaliyetHesap" className="h-9 w-auto" />
           </a>
-          <nav className="hidden md:flex items-center space-x-5 text-sm font-semibold">
+          <nav className="hidden xl:flex items-center gap-4 text-[13px] font-semibold whitespace-nowrap">
             <a href="#hesaplama" className="hover:text-[#A8871B] transition-colors">Maliyet Hesapla</a>
             <a href="/tadilat-maliyeti-hesaplama" className="hover:text-[#A8871B] transition-colors">Tadilat</a>
             <a href="/boya-badana-hesaplama" className="hover:text-[#A8871B] transition-colors">Boya Badana</a>
@@ -227,7 +227,7 @@ export default function App() {
           </nav>
           <a 
             href="#hesaplama" 
-            className="bg-[#0C3A2D] text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-[#072A20] transition-all shadow-md"
+            className="bg-[#0C3A2D] text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-[#072A20] transition-all shadow-md shrink-0 whitespace-nowrap"
           >
             Hemen Hesapla
           </a>
@@ -500,7 +500,7 @@ export default function App() {
                 <a
                   href="#detaylar"
                   onClick={() => setIsCalculated(true)}
-                  className="w-full bg-[#C9A227] text-[#072A20] font-bold py-3 px-4 rounded-xl text-center block text-sm hover:bg-[#A8871B] transition-all shadow-md"
+                  className="w-full bg-[#C9A227] text-[#072A20] font-bold py-3 px-4 rounded-xl text-center block text-sm hover:bg-[#A8871B] transition-all shadow-md shrink-0 whitespace-nowrap"
                 >
                   Detaylı Kalem Dağılımını İncele →
                 </a>
