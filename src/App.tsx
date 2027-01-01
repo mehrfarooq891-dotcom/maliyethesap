@@ -211,10 +211,10 @@ export default function App() {
       {/* Navigation */}
       <header className="bg-white text-[#1E2B23] py-4 px-6 md:px-12 sticky top-0 z-50 shadow-md border-b border-[#E2DDD6]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2">
+          <a href="/" className="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <img src="/maliyethesap-logo-yatay.png" alt="MaliyetHesap" className="h-9 w-auto" />
           </a>
-          <nav className="hidden md:flex items-center space-x-5 text-sm font-semibold">
+          <nav className="hidden xl:flex items-center gap-4 text-[13px] font-semibold whitespace-nowrap">
             <a href="#hesaplama" className="hover:text-[#A8871B] transition-colors">Maliyet Hesapla</a>
             <a href="/tadilat-maliyeti-hesaplama" className="hover:text-[#A8871B] transition-colors">Tadilat</a>
             <a href="/boya-badana-hesaplama" className="hover:text-[#A8871B] transition-colors">Boya Badana</a>
@@ -227,7 +227,7 @@ export default function App() {
           </nav>
           <a 
             href="#hesaplama" 
-            className="bg-[#0C3A2D] text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-[#072A20] transition-all shadow-md"
+            className="bg-[#0C3A2D] text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-[#072A20] transition-all shadow-md shrink-0 whitespace-nowrap"
           >
             Hemen Hesapla
           </a>
@@ -238,7 +238,7 @@ export default function App() {
             {/* Hero Header — full-width site photo + emerald overlay */}
       <section id="hero-section" className="no-print relative overflow-hidden text-white">
         <img
-          src="/images/hero-santiye.webp"
+          src="/images/hero-santiye-960.webp" srcSet="/images/hero-santiye-480.webp 480w, /images/hero-santiye-640.webp 640w, /images/hero-santiye-960.webp 960w, /images/hero-santiye-1280.webp 1280w" sizes="100vw"
           alt="Şantiyede kiremit döşeyen ustalar"
           className="absolute inset-0 w-full h-full object-cover"
           fetchpriority="high"
@@ -344,7 +344,7 @@ export default function App() {
                     type="number"
                     min="20"
                     max="10000"
-                    value={area}
+                    aria-label="Toplam İnşaat Alanı (Brüt m²)" value={area}
                     onChange={(e) => setArea(Math.max(1, Number(e.target.value)))}
                     className="w-full px-3 py-3 text-right font-bold text-base bg-white text-[#1E2B23] border border-[#E2DDD6] rounded-xl focus:outline-none focus:border-[#C9A227]"
                   />
@@ -356,7 +356,7 @@ export default function App() {
                   Şehir (Bölgesel Maliyet)
                 </label>
                 <select
-                  value={city}
+                  aria-label="Şehir (Bölgesel Maliyet)" value={city}
                   onChange={(e) => setCity(e.target.value)}
                   className="w-full p-3 bg-white text-[#1E2B23] border border-[#E2DDD6] rounded-xl font-semibold text-sm focus:outline-none focus:border-[#C9A227]"
                 >
@@ -370,7 +370,7 @@ export default function App() {
                   Yapı Tipi
                 </label>
                 <select
-                  value={buildingType}
+                  aria-label="Yapı Tipi" value={buildingType}
                   onChange={(e) => setBuildingType(e.target.value)}
                   className="w-full p-3 bg-white text-[#1E2B23] border border-[#E2DDD6] rounded-xl font-semibold text-sm focus:outline-none focus:border-[#C9A227]"
                 >
@@ -384,7 +384,7 @@ export default function App() {
                   Malzeme ve İşçilik Kalitesi
                 </label>
                 <select
-                  value={quality}
+                  aria-label="Malzeme ve İşçilik Kalitesi" value={quality}
                   onChange={(e) => setQuality(e.target.value)}
                   className="w-full p-3 bg-white text-[#1E2B23] border border-[#E2DDD6] rounded-xl font-semibold text-sm focus:outline-none focus:border-[#C9A227]"
                 >
@@ -402,7 +402,7 @@ export default function App() {
                 min="30"
                 max="1500"
                 step="10"
-                value={area}
+                aria-label="Toplam İnşaat Alanı (Brüt m²)" value={area}
                 onChange={(e) => setArea(Number(e.target.value))}
                 className="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer accent-[#C9A227]"
               />
