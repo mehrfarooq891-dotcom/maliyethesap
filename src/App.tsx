@@ -238,7 +238,7 @@ export default function App() {
             {/* Hero Header — full-width site photo + emerald overlay */}
       <section id="hero-section" className="no-print relative overflow-hidden text-white">
         <img
-          src="/images/hero-santiye-960.webp" srcSet="/images/hero-santiye-640.webp 640w, /images/hero-santiye-960.webp 960w, /images/hero-santiye-1280.webp 1280w" sizes="100vw"
+          src="/images/hero-santiye-960.webp" srcSet="/images/hero-santiye-480.webp 480w, /images/hero-santiye-640.webp 640w, /images/hero-santiye-960.webp 960w, /images/hero-santiye-1280.webp 1280w" sizes="100vw"
           alt="Şantiyede kiremit döşeyen ustalar"
           className="absolute inset-0 w-full h-full object-cover"
           fetchpriority="high"
